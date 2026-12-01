@@ -4,6 +4,7 @@ pub mod cli;
 pub mod config;
 pub mod error;
 pub mod package;
+pub mod repository;
 
 pub use error::PxError;
 pub use package::archive::PackageArchive;

@@ -41,4 +41,27 @@ pub enum PxError {
     UnexpectedFile(String),
     #[error("corrupted archive: {0}")]
     CorruptedArchive(String),
+    // Repository / sync errors (M3.3)
+    #[error("unsupported url scheme: {0}")]
+    UnsupportedScheme(String),
+    #[error("invalid repository url: {0}")]
+    InvalidRepoUrl(String),
+    #[error("repository not found: {0}")]
+    RepoNotFound(String),
+    #[error("repository database missing: {0}")]
+    RepoDbMissing(String),
+    #[error("invalid repository database: {0}")]
+    InvalidRepoDb(String),
+    #[error("unsupported schema version: {0}")]
+    UnsupportedSchemaVersion(i64),
+    #[error("outdated schema version: {0}")]
+    OutdatedSchemaVersion(i64),
+    #[error("repository validation failed: {0}")]
+    RepoValidation(String),
+    #[error("sync failed: {0}")]
+    SyncFailed(String),
+    #[error("sync busy: {0}")]
+    SyncBusy(String),
+    #[error("io error: {0}")]
+    IoError(String),
 }
