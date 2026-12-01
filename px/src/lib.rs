@@ -1,0 +1,10 @@
+//! px - package manager for opux
+
+pub mod cli;
+pub mod config;
+pub mod error;
+pub mod package;
+
+pub use error::PxError;
+pub use package::meta::PackageMeta;
+pub use package::version::PackageVersion;
