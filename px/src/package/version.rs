@@ -1,5 +1,5 @@
-use std::cmp::Ordering;
 use crate::error::PxError;
+use std::cmp::Ordering;
 
 /// A package version with epoch, semver version, and release.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -11,9 +11,14 @@ pub struct PackageVersion {
 
 impl PackageVersion {
     pub fn parse(s: &str, epoch: u32, release: u32) -> Result<Self, PxError> {
-        let version = s.parse::<semver::Version>()
+        let version = s
+            .parse::<semver::Version>()
             .map_err(|e| PxError::InvalidVersion(e.to_string()))?;
-        Ok(Self { epoch, version, release })
+        Ok(Self {
+            epoch,
+            version,
+            release,
+        })
     }
 
     pub fn from_meta(meta: &crate::package::meta::PackageMeta) -> Result<Self, PxError> {
@@ -23,7 +28,8 @@ impl PackageVersion {
 
 impl Ord for PackageVersion {
     fn cmp(&self, other: &Self) -> Ordering {
-        self.epoch.cmp(&other.epoch)
+        self.epoch
+            .cmp(&other.epoch)
             .then_with(|| self.version.cmp(&other.version))
             .then_with(|| self.release.cmp(&other.release))
     }

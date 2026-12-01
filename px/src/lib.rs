@@ -6,5 +6,6 @@ pub mod error;
 pub mod package;
 
 pub use error::PxError;
+pub use package::archive::PackageArchive;
 pub use package::meta::PackageMeta;
 pub use package::version::PackageVersion;
