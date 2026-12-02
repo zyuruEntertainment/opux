@@ -394,7 +394,7 @@ Config file: `/etc/px/px.conf` (TBD path) or env vars.
 repo_url = "file:///home/syamsul_kece/opux-build/repo"
 root_dir = "/"
 db_path = "/var/lib/px/installed.db"
-repo_db_path = "/var/lib/px/repo.db"
+repo_db_path = "/var/cache/px/repo.db"
 staging_dir = "/var/lib/px/staging"
 ```
 

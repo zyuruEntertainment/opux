@@ -60,8 +60,20 @@ pub enum PxError {
     RepoValidation(String),
     #[error("sync failed: {0}")]
     SyncFailed(String),
-    #[error("sync busy: {0}")]
-    SyncBusy(String),
-    #[error("io error: {0}")]
-    IoError(String),
+}
+
+impl PxError {
+    /// Centralized exit-code mapping for CLI error categories.
+    pub fn exit_code(&self) -> i32 {
+        match self {
+            PxError::UnsupportedScheme(_) => 4,
+            PxError::InvalidRepoUrl(_) | PxError::RepoNotFound(_) | PxError::RepoDbMissing(_) => 5,
+            PxError::InvalidRepoDb(_)
+            | PxError::UnsupportedSchemaVersion(_)
+            | PxError::OutdatedSchemaVersion(_)
+            | PxError::RepoValidation(_) => 6,
+            PxError::Io(_) | PxError::SyncFailed(_) => 7,
+            _ => 1,
+        }
+    }
 }

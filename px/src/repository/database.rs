@@ -108,20 +108,10 @@ impl RepositoryDb {
         if sv < REPO_SCHEMA_VERSION {
             return Err(PxError::OutdatedSchemaVersion(sv));
         }
-        // required tables
-        for t in crate::repository::schema::REQUIRED_TABLES {
-            let exists: i64 = self
-                .conn
-                .query_row(
-                    "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name=?1",
-                    rusqlite::params![t],
-                    |r| r.get(0),
-                )
-                .map_err(|e| PxError::InvalidRepoDb(e.to_string()))?;
-            if exists == 0 {
-                return Err(PxError::InvalidRepoDb(format!("missing table: {}", t)));
-            }
-        }
+        // Full schema/data validation
+        crate::repository::validate::validate_columns(&self.conn)?;
+        crate::repository::validate::validate_package_rows(&self.conn)?;
+        crate::repository::validate::validate_relationships(&self.conn)?;
         Ok(())
     }
 

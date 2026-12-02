@@ -13,7 +13,7 @@ impl Default for Config {
             repo_url: "file:///var/lib/px/repo".to_string(),
             root_dir: "/".to_string(),
             db_path: "/var/lib/px/installed.db".to_string(),
-            repo_cache_db_path: "/var/lib/px/repo.db".to_string(),
+            repo_cache_db_path: "/var/cache/px/repo.db".to_string(),
         }
     }
 }

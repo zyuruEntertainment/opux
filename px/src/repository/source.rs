@@ -50,9 +50,19 @@ impl RepoSource {
             )));
         }
 
-        let db_path = canonical.join("repo.db");
-        if !db_path.is_file() {
-            return Err(PxError::RepoDbMissing(db_path.display().to_string()));
+        let db_candidate = canonical.join("repo.db");
+        if !db_candidate.is_file() {
+            return Err(PxError::RepoDbMissing("repo.db is missing".into()));
+        }
+        // Resolve the actual database path (follows symlinks) and ensure it
+        // remains inside the canonical repository root.
+        let db_path = db_candidate
+            .canonicalize()
+            .map_err(|_| PxError::RepoDbMissing("repo.db cannot be resolved".into()))?;
+        if !db_path.starts_with(&canonical) {
+            return Err(PxError::InvalidRepoUrl(
+                "repo.db symlink escapes repository root".into(),
+            ));
         }
 
         Ok(RepoSource {

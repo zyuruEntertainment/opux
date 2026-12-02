@@ -32,7 +32,7 @@ opux/
 │   └── qemu-run.sh         # run opux in QEMU
 ├── kernel/                 # kernel config (future)
 ├── packages/               # PXBUILD recipes (future)
-├── px/                     # px source (future)
+├── px/                     # px source (M3.1–M3.3 implemented)
 ├── installer/              # installer scripts (future)
 ├── docs/
 └── build -> /home/syamsul_kece/opux-build   # symlink (if supported)
@@ -141,9 +141,42 @@ systemctl is-system-running    # running
 uname -r                      # 6.19.14
 ```
 
-## Phase 3+ — Package manager px (planned)
+## Package manager `px` (M3.1–M3.3 implemented)
 
-Not yet implemented. See `plan/ROADMAP.md` and `plan/PROJECT_SPECIFICATION.md`.
+Implemented:
+
+- `META.toml` metadata parser and SemVer + epoch + release comparison (M3.1).
+- `.px` archive reader: zstd-compressed TAR, streaming, SHA-256 verification,
+  path/entry validation (M3.2).
+- SQLite repository index (`repo.db`) and `px sync` from a local `file://`
+  repository (M3.3).
+
+Source: `px/`. Build with:
+
+```bash
+cd px
+CARGO_TARGET_DIR=/home/syamsul_kece/opux-build/px-target cargo build --release
+```
+
+### `px sync`
+
+```bash
+PX_REPO_URL="file:///path/to/repository" px sync
+```
+
+- Reads `repo.db` from the repository root and writes a synchronized copy to
+  the local repository cache.
+- Default repository cache: `/var/cache/px/repo.db` (distinct from the
+  installed-package database `/var/lib/px/installed.db`).
+- Override the cache with `PX_REPO_CACHE_DB`; override the source with
+  `PX_REPO_URL`.
+- Sync uses the SQLite backup API (WAL-safe), validates the snapshot, and
+  replaces the cache atomically. A failed sync leaves the previous cache intact.
+- Only `file://` is supported; HTTP/HTTPS produce an unsupported-scheme error.
+- Package installation, removal, upgrade, search, dependency resolution,
+  PXBUILD, signing, and HTTP repositories are **not** implemented yet.
+
+See `plan/ROADMAP.md` and `plan/PROJECT_SPECIFICATION.md` for the full scope.
 
 ## Documentation
 

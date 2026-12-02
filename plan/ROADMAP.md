@@ -264,6 +264,12 @@ Perintah px (MVP): `sync, search, install, remove, upgrade, query, build, repo-a
 
 ### Phase 3 — Package Manager px
 
+> **Status (M3.1–M3.3 selesai):** crate `px`, metadata parser + version comparison,
+> `.px` archive reader, SQLite repository index, dan `px sync` (`file://`) sudah
+> diimplementasikan dan diuji. Masih tertunda: `search`, `install`, `remove`,
+> `upgrade`, `query`, dependency resolver, PXBUILD, dan `repo-add`. Jangan
+> menganggap Phase 3 selesai sebelum command-command tersebut tersedia.
+
 - **Tujuan:** implementasi px (Rust): install/remove/upgrade/sync/build.
 - **Pekerjaan teknis:**
   - Proyek Rust di `px/`.
