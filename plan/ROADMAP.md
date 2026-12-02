@@ -262,6 +262,14 @@ Perintah px (MVP): `sync, search, install, remove, upgrade, query, build, repo-a
 - **Kriteria keberhasilan:** QEMU boot ke multi-user target, login, `systemctl` aktif.
 - **Pengujian:** boot QEMU, `systemctl is-system-running`, cek journal.
 
+> **Status identitas (setelah baseline boot):** rootfs sudah diberi identitas OPux
+> (`/etc/os-release`, `/etc/issue`, `/etc/issue.net`, `/etc/motd`,
+> `/etc/profile.d/opux.sh`) dengan `ID=opux`, `ID_LIKE=debian`, `VERSION_ID=0.1.0`.
+> Default target diset `multi-user.target` untuk v1 terminal-only. Sumber
+> kebenaran ada di `scripts/phase2-install-systemd.sh` agar identitas tidak hilang
+> saat rootfs dibuat ulang. `/etc/debian_version` tetap dipertahankan sebagai
+> jejak bootstrap Debian.
+
 ### Phase 3 — Package Manager px
 
 > **Status (M3.1–M3.3 selesai):** crate `px`, metadata parser + version comparison,

@@ -34,6 +34,38 @@ locale-gen 2>/dev/null || true
 update-locale LANG=en_US.UTF-8 2>/dev/null || true
 # hostname
 echo "opuxer" > /etc/hostname
+# opux identity (source of truth for all generated rootfs/ISO images)
+cat > /etc/os-release <<'OSRELEASE'
+NAME="OPux"
+PRETTY_NAME="OPux Linux"
+ID=opux
+ID_LIKE=debian
+VERSION_ID="0.1.0"
+VERSION="0.1.0 (opux)"
+VERSION_CODENAME=opux
+HOME_URL="https://github.com/zyuruEntertainment/opux"
+SUPPORT_URL="https://github.com/zyuruEntertainment/opux/issues"
+BUG_REPORT_URL="https://github.com/zyuruEntertainment/opux/issues"
+OSRELEASE
+cat > /etc/issue <<'ISSUE'
+OPux Linux 0.1.0 \n \l
+
+ISSUE
+cat > /etc/issue.net <<'ISSUE_NET'
+OPux Linux 0.1.0
+ISSUE_NET
+cat > /etc/motd <<'MOTD'
+Welcome to OPux Linux 0.1.0 (opux).
+
+MOTD
+mkdir -p /etc/profile.d
+cat > /etc/profile.d/opux.sh <<'OPUX_PROFILE'
+export OPUX_NAME="OPux"
+export OPUX_VERSION="0.1.0"
+export OPUX_CODENAME="opux"
+OPUX_PROFILE
+# v1 is terminal-only; graphical.target will be enabled with KDE Plasma (Phase 7)
+systemctl set-default multi-user.target 2>/dev/null || true
 # root password for testing (change later)
 echo "root:opux" | chpasswd
 # enable ssh

@@ -138,8 +138,33 @@ Verify inside opux:
 ```bash
 hostname                      # opuxer
 systemctl is-system-running    # running
-uname -r                      # 6.19.14
+uname -r                      # 6.19.14 (own kernel in QEMU)
+cat /etc/os-release            # NAME="OPux", ID=opux, ID_LIKE=debian
 ```
+
+> When booted with `systemd-nspawn`, `uname -r` shows the **host** kernel
+> (e.g. Ubuntu 7.0.0-44) because nspawn shares the host kernel. That is expected.
+
+## System identity
+
+The rootfs is branded as OPux while keeping honest Debian ancestry:
+
+```toml
+NAME="OPux"
+PRETTY_NAME="OPux Linux"
+ID=opux
+ID_LIKE=debian
+VERSION_ID="0.1.0"
+VERSION_CODENAME=opux
+```
+
+- Identity files: `/etc/os-release`, `/etc/issue`, `/etc/issue.net`, `/etc/motd`,
+  `/etc/profile.d/opux.sh`.
+- Source of truth: `scripts/phase2-install-systemd.sh` — regenerating the rootfs
+  keeps the identity; editing only the rootfs would lose it on rebuild.
+- Default target is `multi-user.target` (terminal-only v1). KDE Plasma (Phase 7)
+  will switch it back to `graphical.target`.
+- `/etc/debian_version` is intentionally kept (bootstrap base = Debian).
 
 ## Package manager `px` (M3.1–M3.3 implemented)
 
