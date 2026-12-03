@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="px/opux_logo.png" alt="opux logo" width="180" />
+</p>
+
 # opux
 
 **opux** is a custom Linux distribution in development, oriented toward software
