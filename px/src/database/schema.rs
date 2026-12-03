@@ -66,6 +66,13 @@ CREATE INDEX IF NOT EXISTS idx_transactions_status ON transactions(status);
 CREATE INDEX IF NOT EXISTS idx_transaction_files_tx ON transaction_files(transaction_id);
 "#;
 
+pub const INSTALLED_REQUIRED_INDEXES: &[&str] = &[
+    "idx_installed_files_package",
+    "idx_installed_deps_name",
+    "idx_transactions_status",
+    "idx_transaction_files_tx",
+];
+
 pub const INSTALLED_REQUIRED_TABLES: &[&str] = &[
     "installed_packages",
     "installed_files",

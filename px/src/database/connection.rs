@@ -1,6 +1,5 @@
 use crate::config::Config;
 use crate::database::schema::create_schema;
-use crate::database::INSTALLED_SCHEMA_VERSION;
 use crate::error::PxError;
 use rusqlite::Connection;
 use std::path::{Path, PathBuf};
@@ -28,13 +27,8 @@ impl InstalledDb {
             Connection::open(path).map_err(|e| PxError::InvalidInstalledDb(e.to_string()))?;
         Self::apply_pragmas(&conn)?;
 
-        let found = read_user_version(&conn)?;
-        if found != INSTALLED_SCHEMA_VERSION {
-            return Err(PxError::InstalledSchemaMismatch {
-                expected: INSTALLED_SCHEMA_VERSION,
-                found,
-            });
-        }
+        // A successful connection is not proof of a valid database.
+        crate::database::validate::validate(&conn)?;
 
         Ok(Self {
             conn,
@@ -80,6 +74,16 @@ impl InstalledDb {
         read_user_version(&self.conn)
     }
 
+    /// Run full read-only validation on this connection.
+    pub fn validate(&self) -> Result<(), PxError> {
+        crate::database::validate::validate(&self.conn)
+    }
+
+    /// Internal access for database operation modules.
+    pub(crate) fn connection(&self) -> &Connection {
+        &self.conn
+    }
+
     /// Apply PRAGMAs to every newly opened connection.
     fn apply_pragmas(conn: &Connection) -> Result<(), PxError> {
         conn.busy_timeout(Duration::from_secs(5))
@@ -93,6 +97,7 @@ impl InstalledDb {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::database::INSTALLED_SCHEMA_VERSION;
 
     #[test]
     fn open_or_create_new_database() {
