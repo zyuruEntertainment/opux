@@ -60,6 +60,19 @@ pub enum PxError {
     RepoValidation(String),
     #[error("sync failed: {0}")]
     SyncFailed(String),
+    // Installed database errors (M3.4)
+    #[error("installed database missing: {0}")]
+    InstalledDbMissing(String),
+    #[error("invalid installed database: {0}")]
+    InvalidInstalledDb(String),
+    #[error("installed database validation failed: {0}")]
+    InstalledValidation(String),
+    #[error("duplicate installed package: {0}")]
+    DuplicateInstalledPackage(String),
+    #[error("duplicate file owner: {0}")]
+    DuplicateFileOwner(String),
+    #[error("installed schema mismatch: expected {expected}, found {found}")]
+    InstalledSchemaMismatch { expected: i64, found: i64 },
 }
 
 impl PxError {
@@ -67,11 +80,19 @@ impl PxError {
     pub fn exit_code(&self) -> i32 {
         match self {
             PxError::UnsupportedScheme(_) => 4,
-            PxError::InvalidRepoUrl(_) | PxError::RepoNotFound(_) | PxError::RepoDbMissing(_) => 5,
+            PxError::InvalidRepoUrl(_)
+            | PxError::RepoNotFound(_)
+            | PxError::RepoDbMissing(_)
+            | PxError::InstalledDbMissing(_) => 5,
             PxError::InvalidRepoDb(_)
             | PxError::UnsupportedSchemaVersion(_)
             | PxError::OutdatedSchemaVersion(_)
-            | PxError::RepoValidation(_) => 6,
+            | PxError::RepoValidation(_)
+            | PxError::InvalidInstalledDb(_)
+            | PxError::InstalledValidation(_)
+            | PxError::DuplicateInstalledPackage(_)
+            | PxError::DuplicateFileOwner(_)
+            | PxError::InstalledSchemaMismatch { .. } => 6,
             PxError::Io(_) | PxError::SyncFailed(_) => 7,
             _ => 1,
         }
