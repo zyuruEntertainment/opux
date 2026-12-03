@@ -3,6 +3,9 @@
 set -euo pipefail
 BUILD_DIR="/home/syamsul_kece/opux-build"
 ROOTFS="$BUILD_DIR/rootfs/opux"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+ASCII_SRC="$PROJECT_DIR/px/opux_ascii.txt"
 [ -d "$ROOTFS" ] || { echo "ERROR: rootfs missing"; exit 1; }
 
 # mount if needed
@@ -54,10 +57,6 @@ ISSUE
 cat > /etc/issue.net <<'ISSUE_NET'
 OPux Linux 0.1.0
 ISSUE_NET
-cat > /etc/motd <<'MOTD'
-Welcome to OPux Linux 0.1.0 (opux).
-
-MOTD
 mkdir -p /etc/profile.d
 cat > /etc/profile.d/opux.sh <<'OPUX_PROFILE'
 export OPUX_NAME="OPux"
@@ -76,5 +75,23 @@ cat > /etc/fstab <<'FSTAB'
 FSTAB
 apt-get clean
 CHROOT_SCRIPT
+
+# OPux login banner (MOTD): cyan+bold ASCII art + welcome line.
+# Source of truth: px/opux_ascii.txt in the project tree.
+if [ -f "$ASCII_SRC" ]; then
+  install -D -m 0644 "$ASCII_SRC" "$ROOTFS/etc/opux/opux_ascii.txt"
+  {
+    printf '\033[1;36m'
+    # strip leading and trailing blank lines so welcome sits directly under art
+    awk 'NF{p=1} p{print}' "$ASCII_SRC" \
+      | awk '{a[NR]=$0} END{last=NR; while(last>0 && a[last]=="") last--; for(i=1;i<=last;i++) print a[i]}'
+    printf '\033[0m'
+    printf 'Welcome to OPux Linux 0.1.0 (opux).\n\n'
+  } > "$ROOTFS/etc/motd"
+  echo "MOTD generated from $ASCII_SRC"
+else
+  printf 'Welcome to OPux Linux 0.1.0 (opux).\n\n' > "$ROOTFS/etc/motd"
+  echo "WARNING: $ASCII_SRC not found; MOTD uses plain welcome text"
+fi
 
 echo "systemd/essentials installed"
