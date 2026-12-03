@@ -5,6 +5,7 @@ pub mod deps;
 pub mod files;
 pub mod installed;
 pub mod schema;
+pub mod transactions;
 pub mod types;
 pub mod validate;
 

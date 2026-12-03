@@ -349,7 +349,7 @@ fn validate_dep_rows(conn: &Connection) -> Result<(), PxError> {
 
 /// Minimal JSON array-of-strings validator (no new dependency).
 /// Supports escaped characters; does not fully validate Unicode escapes.
-fn is_json_string_array(s: &str) -> bool {
+pub(crate) fn is_json_string_array(s: &str) -> bool {
     let b = s.as_bytes();
     let mut i = 0;
     let skip_ws = |i: &mut usize| {

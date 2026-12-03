@@ -166,7 +166,7 @@ VERSION_CODENAME=opux
   will switch it back to `graphical.target`.
 - `/etc/debian_version` is intentionally kept (bootstrap base = Debian).
 
-## Package manager `px` (M3.1–M3.3 implemented)
+## Package manager `px` (M3.1–M3.4 implemented)
 
 Implemented:
 
@@ -175,6 +175,8 @@ Implemented:
   path/entry validation (M3.2).
 - SQLite repository index (`repo.db`) and `px sync` from a local `file://`
   repository (M3.3).
+- Installed-package database library: schema, validation, package/file/dependency
+  CRUD, transaction metadata (M3.4). Library only — no `px query` CLI yet.
 
 Source: `px/`. Build with:
 
@@ -207,6 +209,8 @@ See `plan/ROADMAP.md` and `plan/PROJECT_SPECIFICATION.md` for the full scope.
 
 - `plan/ROADMAP.md` — phases, milestones, execution order.
 - `plan/PROJECT_SPECIFICATION.md` — ultimate vision, architecture, full spec.
+- `docs/px/M3.3_SQLITE_REPOSITORY_INDEX.md` — repository index & `px sync`.
+- `docs/px/M3.4_INSTALLED_DATABASE.md` — installed database API & schema.
 
 ## Development principles
 
